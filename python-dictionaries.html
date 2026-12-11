@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Dictionaries - Krishna Python Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Krishna Python Academy</h2>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<section class="notes-section">
+    <h1>Chapter 9: Python Dictionaries</h1>
+<a href="python-strings.html">
+    <button>Chapter 10: Python Strings</button>
+</a>
+    <h2>1. What is a Dictionary?</h2>
+    <p>A dictionary is a collection of key-value pairs. It stores data using unique keys.</p>
+
+    <h2>2. Creating a Dictionary</h2>
+    <pre>
+student = {
+    "name": "Krishna",
+    "age": 20,
+    "course": "Python"
+}
+
+print(student)
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+{'name': 'Krishna', 'age': 20, 'course': 'Python'}
+    </pre>
+
+    <h2>3. Accessing Dictionary Values</h2>
+    <pre>
+student = {
+    "name": "Krishna",
+    "age": 20
+}
+
+print(student["name"])
+print(student["age"])
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Krishna
+20
+    </pre>
+
+    <h2>4. Adding New Items</h2>
+    <pre>
+student = {"name": "Krishna"}
+student["city"] = "India"
+
+print(student)
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+{'name': 'Krishna', 'city': 'India'}
+    </pre>
+
+    <h2>5. Removing Items</h2>
+    <pre>
+student = {
+    "name": "Krishna",
+    "age": 20
+}
+
+student.pop("age")
+print(student)
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+{'name': 'Krishna'}
+    </pre>
+
+    <h2>6. Dictionary Length</h2>
+    <pre>
+student = {
+    "name": "Krishna",
+    "age": 20,
+    "course": "Python"
+}
+
+print(len(student))
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+3
+    </pre>
+
+</section>
+
+</body>
+</html>

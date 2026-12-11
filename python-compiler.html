@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Online Compiler - Krishna Python Academy</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #0b1220;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+textarea {
+    width: 100%;
+    min-height: 300px;
+    padding: 18px;
+    background: #172337;
+    color: #4ade80;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: Consolas, monospace;
+    resize: vertical;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 10px 5px 10px 0;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+#output {
+    background: #172337;
+    min-height: 100px;
+    padding: 18px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    color: #4ade80;
+    overflow-wrap: anywhere;
+}
+
+#status {
+    color: #facc15;
+}
+
+.home {
+    color: #38bdf8;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="home" href="index.html">← Back to Home</a>
+
+<h1>🐍 Python Online Compiler</h1>
+<p>Write Python code and run it directly in your browser!</p>
+
+<h3>Write Your Python Code:</h3>
+
+<textarea id="code" spellcheck="false">print("Hello Krishna Python Academy!")
+
+name = "Krishna"
+age = 20
+
+print("My name is", name)
+print("My age is", age)
+
+for i in range(1, 6):
+    print(i)
+</textarea>
+
+<br>
+
+<button id="runButton" onclick="runCode()">▶ Run Code</button>
+<button onclick="clearCode()">Clear Code</button>
+
+<h3>Output:</h3>
+<div id="output">Your output will appear here...</div>
+
+<p id="status">Python engine is loading...</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+
+<script>
+let pyodide = null;
+let loading = true;
+
+async function loadPython() {
+    const status = document.getElementById("status");
+
+    try {
+        status.textContent = "Loading Python engine...";
+
+        pyodide = await loadPyodide();
+
+        loading = false;
+        status.textContent = "Python is ready! You can run your code.";
+
+    } catch (error) {
+        status.textContent = "Python could not load. Check your internet and refresh.";
+        console.error(error);
+    }
+}
+
+async function runCode() {
+    const code = document.getElementById("code").value;
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
+    const runButton = document.getElementById("runButton");
+
+    if (loading || !pyodide) {
+        output.textContent = "Please wait. Python is loading...";
+        return;
+    }
+
+    runButton.disabled = true;
+    output.textContent = "";
+    status.textContent = "Running your code...";
+
+    try {
+        pyodide.setStdout({
+            batched: (text) => {
+                output.textContent += text + "\n";
+            }
+        });
+
+        pyodide.setStderr({
+            batched: (text) => {
+                output.textContent += text + "\n";
+            }
+        });
+
+        await pyodide.runPythonAsync(code);
+
+        if (output.textContent === "") {
+            output.textContent = "Code executed successfully. No output.";
+        }
+
+        status.textContent = "Code executed successfully!";
+
+    } catch (error) {
+        output.textContent = "Error:\n" + error.message;
+        status.textContent = "There is an error in your code.";
+    } finally {
+        runButton.disabled = false;
+    }
+}
+
+function clearCode() {
+    document.getElementById("code").value = "";
+    document.getElementById("output").textContent = "Your output will appear here...";
+}
+
+loadPython();
+</script>
+
+</body>
+</html>
+

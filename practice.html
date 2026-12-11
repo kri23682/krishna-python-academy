@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Practice - Krishna Python Academy</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1, h2 {
+    color: #38bdf8;
+}
+
+.subtitle {
+    color: #cbd5e1;
+}
+
+.section {
+    background: #172337;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+.question {
+    background: #24344b;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin: 6px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #334155;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.correct {
+    background: #15803d !important;
+}
+
+.wrong {
+    background: #b91c1c !important;
+}
+
+.feedback {
+    color: #facc15;
+    font-weight: bold;
+}
+
+#result {
+    font-size: 20px;
+    color: #4ade80;
+    margin-top: 20px;
+}
+
+.home {
+    display: inline-block;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="home" href="index.html">← Back to Home</a>
+
+<h1>Python Practice Zone</h1>
+<p class="subtitle">
+Practice Python from Basic to Advanced and test your knowledge!
+</p>
+
+<div class="section">
+<h2>📘 Basic Level</h2>
+<p>Learn and practice the fundamentals of Python.</p>
+<div id="basic"></div>
+</div>
+
+<div class="section">
+<h2>📗 Intermediate Level</h2>
+<p>Test your knowledge of functions and data structures.</p>
+<div id="intermediate"></div>
+</div>
+
+<div class="section">
+<h2>📕 Advanced Level</h2>
+<p>Challenge yourself with advanced Python concepts.</p>
+<div id="advanced"></div>
+</div>
+
+<div class="section">
+<h2>🏆 Python Quiz</h2>
+<p>Choose a level and answer all questions.</p>
+
+<button onclick="startQuiz('basic')">Basic Quiz</button>
+<button onclick="startQuiz('intermediate')">Intermediate Quiz</button>
+<button onclick="startQuiz('advanced')">Advanced Quiz</button>
+
+<div id="quiz"></div>
+<div id="result"></div>
+</div>
+
+</div>
+
+<script>
+const questions = {
+basic: [
+{
+q: "Who developed Python?",
+options: ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup"],
+a: 1,
+ex: "Python was created by Guido van Rossum."
+},
+{
+q: "Which keyword is used to print output?",
+options: ["echo", "display", "print", "write"],
+a: 2,
+ex: "The print() function displays output."
+},
+{
+q: "Which symbol is used for comments in Python?",
+options: ["//", "#", "/*", "<!--"],
+a: 1,
+ex: "Python uses # for single-line comments."
+},
+{
+q: "Which data type stores True or False?",
+options: ["int", "str", "bool", "list"],
+a: 2,
+ex: "The bool type stores True and False."
+},
+{
+q: "What is the output of 5 + 3?",
+options: ["53", "8", "2", "15"],
+a: 1,
+ex: "5 + 3 equals 8."
+}
+],
+
+intermediate: [
+{
+q: "Which keyword defines a function?",
+options: ["function", "define", "def", "fun"],
+a: 2,
+ex: "Python functions are defined using def."
+},
+{
+q: "Which collection is ordered and mutable?",
+options: ["Tuple", "List", "Set", "String"],
+a: 1,
+ex: "Lists are ordered and mutable."
+},
+{
+q: "Which brackets create a tuple?",
+options: ["[]", "{}", "()", "<>"],
+a: 2,
+ex: "Tuples are generally written using parentheses."
+},
+{
+q: "Which method adds an item to a list?",
+options: ["add()", "insertEnd()", "append()", "push()"],
+a: 2,
+ex: "append() adds an item at the end of a list."
+},
+{
+q: "Which keyword is used for a loop over a sequence?",
+options: ["repeat", "for", "loop", "each"],
+a: 1,
+ex: "The for loop iterates over a sequence."
+}
+],
+
+advanced: [
+{
+q: "Which method is called when an object is created?",
+options: ["start()", "__init__()", "create()", "main()"],
+a: 1,
+ex: "__init__() initializes a new object."
+},
+{
+q: "Which block handles an exception?",
+options: ["try", "except", "finally", "raise"],
+a: 1,
+ex: "The except block handles matching exceptions."
+},
+{
+q: "Which keyword is used to inherit a class?",
+options: ["extends", "inherits", "class", "No special keyword"],
+a: 3,
+ex: "Python inheritance is specified using parentheses after the class name."
+},
+{
+q: "Which keyword opens a file safely with automatic closing?",
+options: ["with", "open", "close", "file"],
+a: 0,
+ex: "The with statement manages the file context automatically."
+},
+{
+q: "Which keyword creates an anonymous function?",
+options: ["def", "lambda", "anonymous", "func"],
+a: 1,
+ex: "The lambda keyword creates a small anonymous function."
+}
+]
+};
+
+function showPractice(level, id) {
+    const area = document.getElementById(id);
+    area.innerHTML = "";
+
+    questions[level].forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "question";
+
+        const heading = document.createElement("h3");
+        heading.textContent = (index + 1) + ". " + item.q;
+        div.appendChild(heading);
+
+        const code = document.createElement("pre");
+        code.style.color = "#7dd3fc";
+        code.textContent = item.options.map((option, i) =>
+            String.fromCharCode(65 + i) + ". " + option
+        ).join("\n");
+        div.appendChild(code);
+
+        const answer = document.createElement("p");
+        answer.textContent = "Correct Answer: " + item.options[item.a];
+        answer.style.color = "#4ade80";
+        div.appendChild(answer);
+
+        area.appendChild(div);
+    });
+}
+
+showPractice("basic", "basic");
+showPractice("intermediate", "intermediate");
+showPractice("advanced", "advanced");
+
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz(level) {
+    currentQuestions = questions[level];
+    currentIndex = 0;
+    score = 0;
+    document.getElementById("result").textContent = "";
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+    const quiz = document.getElementById("quiz");
+    const item = currentQuestions[currentIndex];
+
+    quiz.innerHTML = "";
+
+    const progress = document.createElement("p");
+    progress.textContent =
+        "Question " + (currentIndex + 1) + " of " + currentQuestions.length;
+    quiz.appendChild(progress);
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.q;
+    quiz.appendChild(heading);
+
+    const feedback = document.createElement("p");
+    feedback.className = "feedback";
+    quiz.appendChild(feedback);
+
+    item.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+        btn.onclick = function() {
+            if (answered) return;
+            answered = true;
+
+            const buttons = quiz.querySelectorAll(".option");
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.a) b.classList.add("correct");
+            });
+
+            if (index === item.a) {
+                score++;
+                feedback.textContent = "Correct! " + item.ex;
+            } else {
+                btn.classList.add("wrong");
+                feedback.textContent =
+                    "Incorrect. Correct answer: " +
+                    item.options[item.a] + ". " + item.ex;
+            }
+
+            nextButton.disabled = false;
+        };
+
+        quiz.appendChild(btn);
+    });
+
+    const nextButton = document.createElement("button");
+    nextButton.textContent =
+        currentIndex === currentQuestions.length - 1
+        ? "Finish Quiz"
+        : "Next Question";
+
+    nextButton.disabled = true;
+    nextButton.id = "nextButton";
+
+    nextButton.onclick = function() {
+        if (!answered) return;
+
+        currentIndex++;
+
+        if (currentIndex < currentQuestions.length) {
+            showQuestion();
+        } else {
+            finishQuiz();
+        }
+    };
+
+    quiz.appendChild(nextButton);
+}
+
+function finishQuiz() {
+    document.getElementById("quiz").innerHTML = "";
+    const percentage = (score / currentQuestions.length) * 100;
+
+    document.getElementById("result").textContent =
+        "Quiz Completed! Score: " + score + "/" +
+        currentQuestions.length + " | Percentage: " +
+        percentage + "%";
+
+    const retry = document.createElement("button");
+    retry.textContent = "Try Again";
+    retry.onclick = function() {
+        startQuiz(
+            currentQuestions === questions.basic ? "basic" :
+            currentQuestions === questions.intermediate ? "intermediate" :
+            "advanced"
+        );
+    };
+
+    document.getElementById("quiz").appendChild(retry);
+}
+</script>
+
+</body>
+</html>
